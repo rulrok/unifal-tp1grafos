@@ -1,0 +1,99 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package grafo.elementos;
+
+import java.util.Objects;
+
+/**
+ *
+ * @author humberto
+ */
+public class Aresta implements Comparable<Aresta> {
+
+    private Vertice origem;
+    private Vertice destino;
+    private double peso;
+    public TipoAresta tipoAresta;
+
+    public Aresta(Vertice origem, Vertice destino) {
+        this(origem, destino, 1);
+    }
+
+    public Aresta(Vertice origem, Vertice destino, double peso) {
+        if (origem == null | destino == null) {
+            throw new RuntimeException("Ligação inválida");
+        }
+        this.origem = origem;
+        this.destino = destino;
+        this.peso = peso;
+    }
+
+    public Vertice origem() {
+        return origem;
+    }
+
+    public void setarOrigem(Vertice origem) {
+        this.origem = origem;
+    }
+
+    public Vertice destino() {
+        return destino;
+    }
+
+    public void setarDestino(Vertice destino) {
+        this.destino = destino;
+    }
+
+    public double peso() {
+        return peso;
+    }
+
+    public void setarPeso(double peso) {
+        this.peso = peso;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Aresta other = (Aresta) obj;
+        if (!Objects.equals(this.origem, other.origem)) {
+            return false;
+        }
+        if (!Objects.equals(this.destino, other.destino)) {
+            return false;
+        }
+        if (Double.doubleToLongBits(this.peso) != Double.doubleToLongBits(other.peso)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        hash = 29 * hash + Objects.hashCode(this.origem);
+        hash = 29 * hash + Objects.hashCode(this.destino);
+        hash = 29 * hash + (int) (Double.doubleToLongBits(this.peso) ^ (Double.doubleToLongBits(this.peso) >>> 32));
+        return hash;
+    }
+
+    @Override
+    public String toString() {
+        return "Aresta{ " + origem.toString() + "-(" + peso + ")->" + destino.toString() + " }";
+    }
+
+    @Override
+    public int compareTo(Aresta o) {
+        double origem = this.peso + (this.destino.id()) + (this.origem.id() + 1);
+        double destino = o.peso + (o.destino.id() + 1) + (this.origem.id() + 1);
+
+        return Double.compare(origem, destino);
+    }
+}
