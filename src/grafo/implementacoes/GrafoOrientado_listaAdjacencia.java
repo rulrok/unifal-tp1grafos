@@ -4,6 +4,7 @@ import grafo.ListaAdjacencia;
 import grafo.interfaces.Grafo;
 import grafo.elementos.Vertice;
 import grafo.elementos.Aresta;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -18,16 +19,24 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     ListaAdjacencia lista = new ListaAdjacencia();
 
     @Override
-    public void adicionarAresta(Vertice origem, Vertice destino) {
+    public void adicionarAresta(Vertice origem, Vertice destino) throws Exception {
         adicionarAresta(origem, destino, 1);
     }
 
     @Override
-    public void adicionarAresta(Vertice origem, Vertice destino, double peso) {
+    public void adicionarAresta(Vertice origem, Vertice destino, double peso) throws Exception {
+        if (!vertices().contains(origem)) {
+            throw new Exception("Vértice de origem inexistente.");
+        }
+        if (!vertices().contains(destino)) {
+            throw new Exception("Vértice de destino inexistente.");
+        }
         if (!lista.existeLigacao(origem, destino, peso)) {
             Aresta ligacao = new Aresta(origem, destino, peso);
             lista.adicionarLigacao(ligacao);
             numeroArestas++;
+        } else {
+            throw new Exception("Não foi possível adicionar a aresta.");
         }
     }
 
@@ -35,21 +44,28 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     public boolean existeAresta(Vertice origem, Vertice destino) {
         SortedSet<Aresta> ligacoes = lista.obterLigacoes(origem);
         for (Aresta a : ligacoes) {
-            if (a.destino().id() == destino.id()) {
+            if (a.destino().equals(destino)) {
                 return true;
+            } else {
             }
         }
         return false;
     }
 
     @Override
-    public int grauDoVertice(Vertice vertice) {
+    public int grauDoVertice(Vertice vertice) throws Exception {
+        if (!lista.obterOrigens().contains(vertice)) {
+            throw new Exception("Vértice inexistente.");
+        }
         int grau = 0;
         SortedSet<Aresta> ligacoes;
         for (Vertice v : lista.obterOrigens()) {
             ligacoes = lista.obterLigacoes(v);
             for (Aresta a : ligacoes) {
-                if (a.destino().id() == vertice.id()) {
+                if (a.destino().equals(vertice)) {
+                    grau++;
+                }
+                if (a.origem().equals(vertice)) {
                     grau++;
                 }
             }
@@ -89,17 +105,18 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     }
 
     @Override
-    public void setarPeso(Vertice origem, Vertice destino, double peso) {
-        Aresta novaLigacao = new Aresta(origem, destino, peso);
-        if (lista.existeLigacao(origem, destino, peso)) {
-            TreeSet<Aresta> ligacoes = (TreeSet<Aresta>) lista.obterLigacoes(origem);
-            for (Aresta a : ligacoes) {
-                if (a.equals(novaLigacao)) {
-                    a.setarPeso(peso);
-                    break;
-                }
-            }
-        }
+    public void setarPeso(Vertice origem, Vertice destino, double peso) throws Exception {
+//        Aresta novaLigacao = new Aresta(origem, destino, peso);
+//        if (lista.existeLigacao(origem, destino, peso)) {
+//            TreeSet<Aresta> ligacoes = (TreeSet<Aresta>) lista.obterLigacoes(origem);
+//            for (Aresta a : ligacoes) {
+//                if (a.equals(novaLigacao)) {
+//                    a.setarPeso(peso);
+//                    break;
+//                }
+//            }
+//        }
+        adicionarAresta(origem, destino, peso);
     }
 
 //    @Override

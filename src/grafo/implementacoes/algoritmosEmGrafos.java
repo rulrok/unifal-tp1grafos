@@ -36,9 +36,11 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
         int quantidadeVertices = leitorArquivo.quantidadeVertices();
         String linha;
+        ArrayList<Aresta> arestas;
         for (int i = 0; i < quantidadeVertices; i++) {
             linha = leitorArquivo.obterLinha(i);
-            for (Aresta a : LeitorArquivo.obterArestas(i, linha)) {
+            arestas = LeitorArquivo.obterArestas(i, linha);
+            for (Aresta a : arestas) {
                 g.adicionarAresta(a.origem(), a.destino(), a.peso());
             }
         }
@@ -47,9 +49,12 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
     }
 
     public static void main(String[] args) {
-        try{
-        Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Desktop/teste.txt", TipoDeRepresentacao.MATRIZ_DE_ADJACENCIA);
-        } catch(Exception e){
+        try {
+            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Desktop/teste.txt",
+                    TipoDeRepresentacao.MATRIZ_DE_INCIDENCIA);
+            Collection<Vertice> v = g.adjacentesDe(new Vertice(5));
+            System.out.println("");
+        } catch (Exception e) {
             System.out.println(e);
         }
     }

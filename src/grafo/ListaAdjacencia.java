@@ -20,7 +20,9 @@ public class ListaAdjacencia {
         Vertice origem = aresta.origem();
         if (lista.containsKey(origem)) {
             SortedSet<Aresta> ligacoes = lista.get(origem);
-            ligacoes.add(aresta);
+            if (!ligacoes.add(aresta)) {
+                System.out.println("Não adicionou");
+            }
         } else {
             SortedSet<Aresta> ligacoes = new TreeSet<>();
             ligacoes.add(aresta);
@@ -36,11 +38,19 @@ public class ListaAdjacencia {
         return lista.keySet();
     }
 
+    public boolean existeLigacao(Vertice origem, Vertice destino) {
+        return existeLigacao(origem, destino, 1);
+    }
+
     public boolean existeLigacao(Vertice origem, Vertice destino, double peso) {
         if (lista.containsKey(origem)) {
             SortedSet<Aresta> ligacoes = lista.get(origem);
-            Aresta ligacao = new Aresta(origem, destino, peso);
-            return ligacoes.contains(ligacao);
+            for (Aresta a : ligacoes) {
+                if (a.origem().equals(origem) && a.destino().equals(destino) && a.peso() == peso) {
+                    return true;
+                }
+            }
+            return false;
         } else {
             return false;
         }

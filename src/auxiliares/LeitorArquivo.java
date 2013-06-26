@@ -25,7 +25,7 @@ public class LeitorArquivo {
     }
 
     private boolean validarLinha(String linha) throws Exception {
-        return linha.matches("((([0-9]+)-([0-9]+);)+|$^)");
+        return linha.matches("((([0-9]+)-([0-9]+);)+|$^|;)");
     }
 
     private void processarArquivo() throws Exception {
@@ -38,19 +38,29 @@ public class LeitorArquivo {
         } else {
             quantidadeVertices = numeroDeVertices;
         }
-        int verticeAtual;
+        int verticeAtual, linhaAtual = 1;
         while (leitor.hasNextLine()) {
             verticeAtual = leitor.nextInt();
             linhaLida = leitor.nextLine().replaceAll(" *", "");
+
+            //1ª situação
+            if (++linhaAtual > numeroDeVertices + 1) {
+                throw new Exception("Arquivo em formato inválido. Algum vértice está sobrando, ou a declaração no início do arquivo está errada.");
+            }
             if (validarLinha(linhaLida)) {
                 for (int i = 0; i < linhaLida.length(); i++) {
-                    if (linhaLida.charAt(i) == ';') {
+                    if (linhaLida.charAt(i) == ';' && linhaLida.length() >= 4) {
                         quantidadeArestas++;
                     }
                 }
                 linhas.add(verticeAtual, linhaLida);
             }
+
+        }//2º caso
+        if (linhaAtual < numeroDeVertices + 1) {
+            throw new Exception("Arquivo em formato inválido. Está faltando algum vértice no arquivo.");
         }
+
     }
 
     public ArrayList<String> obterLinhas() {
@@ -94,8 +104,8 @@ public class LeitorArquivo {
         return arestas;
     }
 
-    public static void main(String[] args) throws Exception {
-        File arquivo = new File("/home/rulrok/Desktop/teste.txt");
-        LeitorArquivo leitorArquivo = new LeitorArquivo(arquivo);
-    }
+//    public static void main(String[] args) throws Exception {
+//        File arquivo = new File("/home/rulrok/Desktop/teste.txt");
+//        LeitorArquivo leitorArquivo = new LeitorArquivo(arquivo);
+//    }
 }

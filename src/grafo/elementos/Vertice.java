@@ -10,32 +10,32 @@ package grafo.elementos;
  */
 public class Vertice implements Comparable<Vertice> {
 
-    private int vertice;
+    private int verticeId;
 
     public Vertice(int v) {
         if (v < 0) {
             throw new RuntimeException("Vertice inválido");
         }
-        this.vertice = v;
+        this.verticeId = v;
     }
 
     public int id() {
-        return vertice;
+        return verticeId;
     }
 
     public void setarVertice(int vertice) {
-        this.vertice = vertice;
+        this.verticeId = vertice;
     }
 
     @Override
     public String toString() {
-        return "[" + vertice + "]";
+        return "[" + verticeId + "]";
     }
 
     @Override
     public int hashCode() {
         int hash = 5;
-        hash = 17 * hash + this.vertice;
+        hash = 17 * hash + this.verticeId;
         return hash;
     }
 
@@ -48,15 +48,17 @@ public class Vertice implements Comparable<Vertice> {
             return false;
         }
         final Vertice other = (Vertice) obj;
-        if (this.vertice != other.vertice) {
+        if (this.verticeId != other.verticeId) {
             return false;
         }
         return true;
     }
 
+
+
     @Override
     public int compareTo(Vertice o) {
-        return Integer.compare(this.vertice, o.id());
+        return Integer.compare(this.verticeId, o.id());
     }
     
     

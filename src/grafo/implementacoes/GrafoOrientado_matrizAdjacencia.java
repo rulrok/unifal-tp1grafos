@@ -19,7 +19,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
         matrizAdjacencia = new double[quantidadeVertices][quantidadeVertices];
         //Inicia a matriz com 0s
         for (double[] v : matrizAdjacencia) {
-            Arrays.fill(v, 0);
+            Arrays.fill(v, Double.MAX_VALUE);
         }
     }
 
@@ -30,7 +30,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
 
     @Override
     public void adicionarAresta(Vertice origem, Vertice destino, double peso) {
-        if (matrizAdjacencia[origem.id()][destino.id()] == 0.0D) {
+        if (matrizAdjacencia[origem.id()][destino.id()] == Double.MAX_VALUE) {
             matrizAdjacencia[origem.id()][destino.id()] = peso;
             quantidadeArestas++;
         }
@@ -39,15 +39,22 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
     @Override
     public boolean existeAresta(Vertice origem, Vertice destino) {
         double value = matrizAdjacencia[origem.id()][destino.id()];
-        return value == 0;
+        return value != Double.MAX_VALUE;
     }
 
     @Override
     public int grauDoVertice(Vertice vertice) {
         int grau = 0;
-        int coluna = vertice.id();
-        for (double[] v : matrizAdjacencia) {
-            if (v[coluna] != 0D) {
+        int linha = vertice.id();
+        varreLinha:
+        for (int i = 0; i < numeroDeVertices(); i++) {
+            if (matrizAdjacencia[linha][i] != Double.MAX_VALUE) {
+                grau++;
+            }
+        }
+        varreColuna:
+        for (int i = 0; i < numeroDeVertices(); i++) {
+            if (matrizAdjacencia[i][linha] != Double.MAX_VALUE) {
                 grau++;
             }
         }
@@ -69,7 +76,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
         TreeSet<Vertice> vertices = new TreeSet<>();
         int count = 0;
         for (double v : matrizAdjacencia[vertice.id()]) {
-            if (v != 0.0) {
+            if (v != Double.MAX_VALUE) {
                 vertices.add(new Vertice(count++));
             }
         }
@@ -78,10 +85,14 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
     }
 
     @Override
-    public void setarPeso(Vertice origem, Vertice destino, double peso) {
-        if (existeAresta(origem, destino)) {
-            matrizAdjacencia[origem.id()][destino.id()] = peso;
+    public void setarPeso(Vertice origem, Vertice destino, double peso) throws Exception {
+        if (origem.id() >= numeroDeVertices()) {
+            throw new Exception("Vértice de origem inexistente.");
         }
+        if (destino.id() >= numeroDeVertices()) {
+            throw new Exception("Vértice de destino inexistente.");
+        }
+        matrizAdjacencia[origem.id()][destino.id()] = peso;
     }
 
 //    @Override
@@ -92,7 +103,6 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
 //        }
 //        return arestas;
 //    }
-
     @Override
     @SuppressWarnings("empty-statement")
     public Collection<Vertice> vertices() {
