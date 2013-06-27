@@ -1,10 +1,8 @@
 package grafo.implementacoes;
 
 import grafo.elementos.Vertice;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Stack;
 import java.util.TreeSet;
 
 /**

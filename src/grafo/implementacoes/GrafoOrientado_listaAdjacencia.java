@@ -16,7 +16,11 @@ import java.util.TreeSet;
 public class GrafoOrientado_listaAdjacencia implements Grafo {
 
     int numeroArestas = 0;
-    ListaAdjacencia lista = new ListaAdjacencia();
+    ListaAdjacencia lista;
+
+    GrafoOrientado_listaAdjacencia(int quantidadeVertices) {
+        lista = new ListaAdjacencia(quantidadeVertices);
+    }
 
     @Override
     public void adicionarAresta(Vertice origem, Vertice destino) throws Exception {
@@ -25,8 +29,9 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
 
     @Override
     public void adicionarAresta(Vertice origem, Vertice destino, double peso) throws Exception {
+        System.out.println(origem);
         if (!vertices().contains(origem)) {
-            throw new Exception("Vértice de origem inexistente.");
+            throw new Exception("Vértice de origem inexistente: " + origem);
         }
         if (!vertices().contains(destino)) {
             throw new Exception("Vértice de destino inexistente.");
@@ -42,7 +47,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
 
     @Override
     public boolean existeAresta(Vertice origem, Vertice destino) {
-        SortedSet<Aresta> ligacoes = lista.obterLigacoes(origem);
+        ArrayList<Aresta> ligacoes = lista.obterLigacoes(origem);
         for (Aresta a : ligacoes) {
             if (a.destino().equals(destino)) {
                 return true;
@@ -58,7 +63,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
             throw new Exception("Vértice inexistente.");
         }
         int grau = 0;
-        SortedSet<Aresta> ligacoes;
+        ArrayList<Aresta> ligacoes;
         for (Vertice v : lista.obterOrigens()) {
             ligacoes = lista.obterLigacoes(v);
             for (Aresta a : ligacoes) {
@@ -78,7 +83,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
 
         SortedSet<Vertice> vertices = new TreeSet<>();
         for (Vertice v : lista.obterOrigens()) {
-            SortedSet<Aresta> ligacoes = lista.obterLigacoes(v);
+            ArrayList<Aresta> ligacoes = lista.obterLigacoes(v);
             for (Aresta a : ligacoes) {
                 vertices.add(a.destino());
                 vertices.add(a.origem());
@@ -96,7 +101,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     @Override
     public Collection<Vertice> adjacentesDe(Vertice vertice) {
         Collection<Vertice> verticesAdjacentes = new TreeSet<>();
-        SortedSet<Aresta> ligacoes = lista.obterLigacoes(vertice);
+        ArrayList<Aresta> ligacoes = lista.obterLigacoes(vertice);
         for (Aresta a : ligacoes) {
             verticesAdjacentes.add(a.destino());
         }

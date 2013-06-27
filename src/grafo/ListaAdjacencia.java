@@ -2,11 +2,11 @@ package grafo;
 
 import grafo.elementos.Vertice;
 import grafo.elementos.Aresta;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.SortedMap;
-import java.util.SortedSet;
 import java.util.TreeMap;
-import java.util.TreeSet;
 
 /**
  *
@@ -14,28 +14,39 @@ import java.util.TreeSet;
  */
 public class ListaAdjacencia {
 
-    SortedMap<Vertice, SortedSet<Aresta>> lista = new TreeMap<>();
+    SortedMap<Vertice, ArrayList<Aresta>> lista;
+
+    public ListaAdjacencia(int quantidadeVertices) {
+        lista = new TreeMap<>();
+        for (int i = 0; i < quantidadeVertices; i++) {
+            lista.put(new Vertice(i), new ArrayList<Aresta>());
+        }
+    }
 
     public void adicionarLigacao(Aresta aresta) {
         Vertice origem = aresta.origem();
         if (lista.containsKey(origem)) {
-            SortedSet<Aresta> ligacoes = lista.get(origem);
+            List<Aresta> ligacoes = lista.get(origem);
             if (!ligacoes.add(aresta)) {
                 System.out.println("Não adicionou");
             }
         } else {
-            SortedSet<Aresta> ligacoes = new TreeSet<>();
+            ArrayList<Aresta> ligacoes = new ArrayList<>();
             ligacoes.add(aresta);
             lista.put(origem, ligacoes);
         }
     }
 
-    public SortedSet<Aresta> obterLigacoes(Vertice origem) {
+    public ArrayList<Aresta> obterLigacoes(Vertice origem) {
         return lista.get(origem);
     }
 
     public Collection<Vertice> obterOrigens() {
-        return lista.keySet();
+        ArrayList<Vertice> retorno = new ArrayList<>();
+        for (Vertice v : lista.keySet()){
+            retorno.add(v);
+        }
+        return retorno;
     }
 
     public boolean existeLigacao(Vertice origem, Vertice destino) {
@@ -44,7 +55,7 @@ public class ListaAdjacencia {
 
     public boolean existeLigacao(Vertice origem, Vertice destino, double peso) {
         if (lista.containsKey(origem)) {
-            SortedSet<Aresta> ligacoes = lista.get(origem);
+            ArrayList<Aresta> ligacoes = lista.get(origem);
             for (Aresta a : ligacoes) {
                 if (a.origem().equals(origem) && a.destino().equals(destino) && a.peso() == peso) {
                     return true;

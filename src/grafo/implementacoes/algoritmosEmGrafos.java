@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.Stack;
 import java.util.TreeSet;
 
@@ -22,6 +23,7 @@ import java.util.TreeSet;
 public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     private boolean rodouBuscaProfundidade = false;
+    private boolean ciclo;
     private ArrayList<Aresta> arestasArvore;
     private ArrayList<Aresta> arestasRetorno;
     private ArrayList<Aresta> arestasAvanco;
@@ -36,7 +38,7 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
         LeitorArquivo leitorArquivo = new LeitorArquivo(arquivo);
         switch (t) {
             case LISTA_DE_ADJACENCIA:
-                g = new GrafoOrientado_listaAdjacencia();
+                g = new GrafoOrientado_listaAdjacencia(leitorArquivo.quantidadeVertices());
                 break;
             case MATRIZ_DE_ADJACENCIA:
                 g = new GrafoOrientado_matrizAdjacencia(leitorArquivo.quantidadeVertices());
@@ -62,7 +64,8 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     public static void main(String[] args) {
         try {
-            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Dropbox/Unifal/5º período/Grafos/moodle_antigo/input(avaliacao_trabalho_1).txt",
+//            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Dropbox/Unifal/5º período/Grafos/moodle_antigo/input(avaliacao_trabalho_1).txt",
+            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Desktop/teste2.txt",
                     TipoDeRepresentacao.LISTA_DE_ADJACENCIA);
 //            Collection<Vertice> v = g.adjacentesDe(new Vertice(5));
             algoritmosEmGrafos alg = new algoritmosEmGrafos();
@@ -70,11 +73,12 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 //            System.out.println(alg.existeCiclo(g));
 
             //Verifica arestas de árvore
+
             ArrayList<Aresta> arestasArvore = (ArrayList<Aresta>) alg.arestasDeArvore(g);
             System.out.println("");
 
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
         }
     }
 
@@ -86,38 +90,10 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
     @Override
     public boolean existeCiclo(Grafo g) {
 
-        TreeSet<Vertice> vertices = (TreeSet<Vertice>) g.vertices();
-        Stack<Vertice> pilha = new Stack<>();
-        Cores[] cores = new Cores[vertices.size()];
-        Arrays.fill(cores, Cores.BRANCO);
-        if (vertices.isEmpty()) {
-            return false;
+        if (!rodouBuscaProfundidade) {
+            rodarDFS(g);
         }
-        pilha.add(vertices.first());
-
-        Vertice verticeAtual;
-        Collection<Vertice> adjacentes;
-        while (!pilha.isEmpty()) {
-            verticeAtual = pilha.pop();
-            if (cores[verticeAtual.id()] == Cores.BRANCO) {
-                cores[verticeAtual.id()] = Cores.CINZA;
-            } else {
-                if (cores[verticeAtual.id()] == Cores.CINZA) {
-                    return true;
-                }
-            }
-            try {
-                adjacentes = g.adjacentesDe(verticeAtual);
-                for (Vertice v : adjacentes) {
-                    pilha.add(v);
-                }
-            } catch (Exception ex) {
-                return false;
-            }
-
-        }
-
-        return false;
+        return ciclo;
     }
 
     @Override
@@ -202,11 +178,15 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
         rodouBuscaProfundidade = true;
         buscaProfundidade = new DFS();
         buscaProfundidade.rodar(g);
+        ciclo = buscaProfundidade.temCiclo();
         arestasArvore = buscaProfundidade.getArestasArvore();
         arestasAvanco = buscaProfundidade.getArestasAvanco();
         arestasCruzamento = buscaProfundidade.getArestasCruzamento();
         arestasRetorno = buscaProfundidade.getArestasRetorno();
     }
+}
+
+class BFS {
 }
 
 class DFS {
@@ -215,9 +195,11 @@ class DFS {
     private ArrayList<Aresta> arestasRetorno = new ArrayList<>();
     private ArrayList<Aresta> arestasAvanco = new ArrayList<>();
     private ArrayList<Aresta> arestasCruzamento = new ArrayList<>();
+    private boolean ciclo = false;
 
     public void rodar(Grafo g) {
-        TreeSet<Vertice> vertices = (TreeSet<Vertice>) g.vertices();
+        ArrayList<Vertice> vertices = (ArrayList<Vertice>) g.vertices();
+        ArrayList<Vertice> verticescopiarasa = (ArrayList<Vertice>) g.vertices();
 
         Stack<Vertice> aux = new Stack<>();
         Stack<Vertice> adj = new Stack<>();
@@ -237,7 +219,8 @@ class DFS {
 //        for (Vertice v : vertices) {
 //            aux.add(v);
 //        }
-        aux.push(vertices.first());
+        verticescopiarasa = (ArrayList<Vertice>) vertices.clone();
+        aux.push(verticescopiarasa.remove(0));
 
         Vertice verticeAtual;
         while (!aux.isEmpty()) {
@@ -260,6 +243,7 @@ class DFS {
                                 i++;
                             } else {
                                 if (v.equals(verticeAtual) || cores[v.id()] == Cores.CINZA) {
+                                    ciclo = true;
                                     arestasRetorno.add(new Aresta(verticeAtual, v));
                                 } else if (cores[v.id()] == Cores.PRETO) {
                                     if (finalizacao[v.id()] < descoberta[verticeAtual.id()]) {
@@ -275,19 +259,22 @@ class DFS {
                             adjacentes[verticeAtual.id()] = 0;
                             cores[verticeAtual.id()] = Cores.PRETO;
                             finalizacao[verticeAtual.id()] = tempo++;
-                            aux.pop();
+
+                            verticescopiarasa.remove(aux.pop());
                         } else if (!adj.empty()) {
                             aux.push(adj.pop());
                         } else {
                             cores[verticeAtual.id()] = Cores.PRETO;
                             finalizacao[verticeAtual.id()] = tempo++;
-                            aux.pop();
+                            verticescopiarasa.remove(aux.pop());
+
                         }
                     } else {
                         adjacentes[verticeAtual.id()] = 0;
                         cores[verticeAtual.id()] = Cores.PRETO;
                         finalizacao[verticeAtual.id()] = tempo++;
-                        aux.pop();
+                        verticescopiarasa.remove(aux.pop());
+
                         verticeAtual = aux.peek();
                         if (adjacentes[verticeAtual.id()] > 0) {
                             adjacentes[verticeAtual.id()]--;
@@ -296,7 +283,8 @@ class DFS {
                         } else {
                             cores[verticeAtual.id()] = Cores.PRETO;
                             finalizacao[verticeAtual.id()] = tempo++;
-                            aux.pop();
+                            verticescopiarasa.remove(aux.pop());
+
                         }
                     }
                 } catch (Exception ex) {
@@ -307,7 +295,7 @@ class DFS {
                     if (adjacentes[verticeAtual.id()] == 0) {
                         cores[verticeAtual.id()] = Cores.PRETO;
                         finalizacao[verticeAtual.id()] = tempo++;
-                        aux.pop();
+                        verticescopiarasa.remove(aux.pop());
                     } else {
                         adjacentes[verticeAtual.id()]--;
                         aux.push(adj.pop());
@@ -316,7 +304,7 @@ class DFS {
                     //É preto
                     Vertice tmp = aux.pop();
                     Aresta arestaTmp = new Aresta(aux.peek(), tmp);
-                    if (arestasArvore.contains(arestaTmp)){
+                    if (arestasArvore.contains(arestaTmp)) {
                         arestasArvore.remove(arestaTmp);
                     }
                     arestasAvanco.add(arestaTmp);
@@ -325,8 +313,15 @@ class DFS {
                     }
                 }
             }
+            if (aux.isEmpty()) {
+                if (!verticescopiarasa.isEmpty()) {
+                    Iterator<Vertice> t = verticescopiarasa.iterator();
+                    aux.push(t.next());
+                    t.remove();
+                }
+            }
         }
-        System.out.println("");
+//        System.out.println("");
     }
 
     public ArrayList<Aresta> getArestasArvore() {
@@ -343,5 +338,9 @@ class DFS {
 
     public ArrayList<Aresta> getArestasCruzamento() {
         return arestasCruzamento;
+    }
+
+    boolean temCiclo() {
+        return ciclo;
     }
 }
