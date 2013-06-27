@@ -121,7 +121,7 @@ public class GrafoOrientado_matrizIncidencia implements grafo.interfaces.Grafo {
     public Collection<Vertice> adjacentesDe(Vertice vertice) throws Exception {
         int numVertice = vertice.id();
         
-        ArrayList<Vertice> retorno = new ArrayList<>();
+        TreeSet<Vertice> retorno = new TreeSet<>();
         for (int i = 0; i < quantidadeMaximaArestas; i++) {
             if (matrizIncidencia[numVertice][i] < 0) {
                 double valor = matrizIncidencia[numVertice][i];

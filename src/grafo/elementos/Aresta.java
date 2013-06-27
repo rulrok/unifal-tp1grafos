@@ -91,9 +91,33 @@ public class Aresta implements Comparable<Aresta> {
 
     @Override
     public int compareTo(Aresta o) {
-        String origem = String.valueOf(this.peso) + String.valueOf(this.destino.id()) + String.valueOf(this.origem.id() + 1);
-        String destino = String.valueOf(o.peso) + String.valueOf(o.destino.id() + 1) + String.valueOf(this.origem.id() + 1);
+//        String origem = String.valueOf(this.peso*3) + String.valueOf(this.destino.id()*5+1) + String.valueOf(this.origem.id()*7 + 1);
+//        String destino = String.valueOf(o.peso*3) + String.valueOf(o.destino.id()*5 + 1) + String.valueOf(this.origem.id()*7 + 1);
+//
+//        return origem.toUpperCase().compareTo(destino.toUpperCase());
+        if (this.origem.equals(o.origem)) {
+            if (this.destino.equals(o.destino)) {
+                if (this.peso == o.peso) {
+                    return 0;
+                } else {
+                    if (this.peso < o.peso) {
+                        return -1;
+                    }
+                    return 1;
+                }
+            } else {
+                if (this.destino.id() < o.destino.id()) {
+                    return -1;
+                }
+                return 1;
+            }
+        } else {
+            if (this.origem.id() < o.origem.id()) {
+                return -1;
+            }
+            return 1;
+        }
 
-        return origem.compareTo(destino);
+
     }
 }

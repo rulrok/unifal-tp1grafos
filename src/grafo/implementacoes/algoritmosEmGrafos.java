@@ -3,18 +3,30 @@ package grafo.implementacoes;
 import auxiliares.LeitorArquivo;
 import grafo.TipoDeRepresentacao;
 import grafo.elementos.Aresta;
+import grafo.elementos.Cores;
 import grafo.elementos.Vertice;
 import grafo.interfaces.AlgoritmosEmGrafos;
 import grafo.interfaces.Grafo;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Stack;
+import java.util.TreeSet;
 
 /**
  *
  * @author Reuel
  */
 public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
+
+    private boolean rodouBuscaProfundidade = false;
+    private ArrayList<Aresta> arestasArvore;
+    private ArrayList<Aresta> arestasRetorno;
+    private ArrayList<Aresta> arestasAvanco;
+    private ArrayList<Aresta> arestasCruzamento;
+    private DFS buscaProfundidade;
 
     @Override
     @SuppressWarnings({"null", "ConstantConditions"})
@@ -50,10 +62,17 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     public static void main(String[] args) {
         try {
-            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Desktop/teste.txt",
-                    TipoDeRepresentacao.MATRIZ_DE_INCIDENCIA);
-            Collection<Vertice> v = g.adjacentesDe(new Vertice(5));
+            Grafo g = new algoritmosEmGrafos().carregarGrafo("/home/rulrok/Dropbox/Unifal/5º período/Grafos/moodle_antigo/input(avaliacao_trabalho_1).txt",
+                    TipoDeRepresentacao.LISTA_DE_ADJACENCIA);
+//            Collection<Vertice> v = g.adjacentesDe(new Vertice(5));
+            algoritmosEmGrafos alg = new algoritmosEmGrafos();
+            //Testa ciclos
+//            System.out.println(alg.existeCiclo(g));
+
+            //Verifica arestas de árvore
+            ArrayList<Aresta> arestasArvore = (ArrayList<Aresta>) alg.arestasDeArvore(g);
             System.out.println("");
+
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -66,7 +85,39 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     @Override
     public boolean existeCiclo(Grafo g) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+
+        TreeSet<Vertice> vertices = (TreeSet<Vertice>) g.vertices();
+        Stack<Vertice> pilha = new Stack<>();
+        Cores[] cores = new Cores[vertices.size()];
+        Arrays.fill(cores, Cores.BRANCO);
+        if (vertices.isEmpty()) {
+            return false;
+        }
+        pilha.add(vertices.first());
+
+        Vertice verticeAtual;
+        Collection<Vertice> adjacentes;
+        while (!pilha.isEmpty()) {
+            verticeAtual = pilha.pop();
+            if (cores[verticeAtual.id()] == Cores.BRANCO) {
+                cores[verticeAtual.id()] = Cores.CINZA;
+            } else {
+                if (cores[verticeAtual.id()] == Cores.CINZA) {
+                    return true;
+                }
+            }
+            try {
+                adjacentes = g.adjacentesDe(verticeAtual);
+                for (Vertice v : adjacentes) {
+                    pilha.add(v);
+                }
+            } catch (Exception ex) {
+                return false;
+            }
+
+        }
+
+        return false;
     }
 
     @Override
@@ -116,21 +167,181 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     @Override
     public Collection<Aresta> arestasDeArvore(Grafo g) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (!rodouBuscaProfundidade) {
+            rodarDFS(g);
+        }
+        return arestasArvore;
     }
 
     @Override
     public Collection<Aresta> arestasDeRetorno(Grafo g) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (!rodouBuscaProfundidade) {
+            rodarDFS(g);
+        }
+        return arestasRetorno;
     }
 
     @Override
     public Collection<Aresta> arestasDeAvanco(Grafo g) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (!rodouBuscaProfundidade) {
+            rodarDFS(g);
+        }
+        return arestasAvanco;
     }
 
     @Override
     public Collection<Aresta> arestasDeCruzamento(Grafo g) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+
+        if (!rodouBuscaProfundidade) {
+            rodarDFS(g);
+        }
+        return arestasCruzamento;
+    }
+
+    private void rodarDFS(Grafo g) {
+        rodouBuscaProfundidade = true;
+        buscaProfundidade = new DFS();
+        buscaProfundidade.rodar(g);
+        arestasArvore = buscaProfundidade.getArestasArvore();
+        arestasAvanco = buscaProfundidade.getArestasAvanco();
+        arestasCruzamento = buscaProfundidade.getArestasCruzamento();
+        arestasRetorno = buscaProfundidade.getArestasRetorno();
+    }
+}
+
+class DFS {
+
+    private ArrayList<Aresta> arestasArvore = new ArrayList<>();
+    private ArrayList<Aresta> arestasRetorno = new ArrayList<>();
+    private ArrayList<Aresta> arestasAvanco = new ArrayList<>();
+    private ArrayList<Aresta> arestasCruzamento = new ArrayList<>();
+
+    public void rodar(Grafo g) {
+        TreeSet<Vertice> vertices = (TreeSet<Vertice>) g.vertices();
+
+        Stack<Vertice> aux = new Stack<>();
+        Stack<Vertice> adj = new Stack<>();
+
+        Cores[] cores = new Cores[vertices.size()];
+        int[] adjacentes = new int[vertices.size()];
+        int[] descoberta = new int[vertices.size()];
+        int[] finalizacao = new int[vertices.size()];
+
+        int tempo = 0;
+
+        Arrays.fill(cores, Cores.BRANCO);
+        Arrays.fill(adjacentes, 0);
+        Arrays.fill(descoberta, -1);
+        Arrays.fill(finalizacao, -1);
+
+//        for (Vertice v : vertices) {
+//            aux.add(v);
+//        }
+        aux.push(vertices.first());
+
+        Vertice verticeAtual;
+        while (!aux.isEmpty()) {
+            System.out.println(Arrays.toString(aux.toArray()));
+            verticeAtual = aux.peek();
+            if (cores[verticeAtual.id()] == Cores.BRANCO) {
+                try {
+                    cores[verticeAtual.id()] = Cores.CINZA;
+                    descoberta[verticeAtual.id()] = tempo++;
+                    TreeSet<Vertice> adjVerticeAtual = (TreeSet<Vertice>) g.adjacentesDe(verticeAtual);
+                    if (!adjVerticeAtual.isEmpty()) {
+
+                        int i = 0;
+                        ArrayList<Vertice> vert = new ArrayList<>(adjVerticeAtual);
+                        Collections.reverse(vert);
+                        for (Vertice v : vert) {
+                            if (cores[v.id()] == Cores.BRANCO && !v.equals(verticeAtual)) {
+                                arestasArvore.add(new Aresta(verticeAtual, v));
+                                adj.push(v);
+                                i++;
+                            } else {
+                                if (v.equals(verticeAtual) || cores[v.id()] == Cores.CINZA) {
+                                    arestasRetorno.add(new Aresta(verticeAtual, v));
+                                } else if (cores[v.id()] == Cores.PRETO) {
+                                    if (finalizacao[v.id()] < descoberta[verticeAtual.id()]) {
+                                        arestasCruzamento.add(new Aresta(verticeAtual, v));
+                                    } else {
+                                        arestasAvanco.add(new Aresta(verticeAtual, v));
+                                    }
+                                }
+                            }
+                        }
+                        adjacentes[verticeAtual.id()] = i - 1;
+                        if (adjacentes[verticeAtual.id()] < 0) {
+                            adjacentes[verticeAtual.id()] = 0;
+                            cores[verticeAtual.id()] = Cores.PRETO;
+                            finalizacao[verticeAtual.id()] = tempo++;
+                            aux.pop();
+                        } else if (!adj.empty()) {
+                            aux.push(adj.pop());
+                        } else {
+                            cores[verticeAtual.id()] = Cores.PRETO;
+                            finalizacao[verticeAtual.id()] = tempo++;
+                            aux.pop();
+                        }
+                    } else {
+                        adjacentes[verticeAtual.id()] = 0;
+                        cores[verticeAtual.id()] = Cores.PRETO;
+                        finalizacao[verticeAtual.id()] = tempo++;
+                        aux.pop();
+                        verticeAtual = aux.peek();
+                        if (adjacentes[verticeAtual.id()] > 0) {
+                            adjacentes[verticeAtual.id()]--;
+                            arestasArvore.add(new Aresta(verticeAtual, adj.peek()));
+                            aux.push(adj.pop());
+                        } else {
+                            cores[verticeAtual.id()] = Cores.PRETO;
+                            finalizacao[verticeAtual.id()] = tempo++;
+                            aux.pop();
+                        }
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            } else {
+                if (cores[verticeAtual.id()] == Cores.CINZA) {
+                    if (adjacentes[verticeAtual.id()] == 0) {
+                        cores[verticeAtual.id()] = Cores.PRETO;
+                        finalizacao[verticeAtual.id()] = tempo++;
+                        aux.pop();
+                    } else {
+                        adjacentes[verticeAtual.id()]--;
+                        aux.push(adj.pop());
+                    }
+                } else {
+                    //É preto
+                    Vertice tmp = aux.pop();
+                    Aresta arestaTmp = new Aresta(aux.peek(), tmp);
+                    if (arestasArvore.contains(arestaTmp)){
+                        arestasArvore.remove(arestaTmp);
+                    }
+                    arestasAvanco.add(arestaTmp);
+                    if (!adj.empty()) {
+                        aux.push(adj.pop());
+                    }
+                }
+            }
+        }
+        System.out.println("");
+    }
+
+    public ArrayList<Aresta> getArestasArvore() {
+        return arestasArvore;
+    }
+
+    public ArrayList<Aresta> getArestasRetorno() {
+        return arestasRetorno;
+    }
+
+    public ArrayList<Aresta> getArestasAvanco() {
+        return arestasAvanco;
+    }
+
+    public ArrayList<Aresta> getArestasCruzamento() {
+        return arestasCruzamento;
     }
 }

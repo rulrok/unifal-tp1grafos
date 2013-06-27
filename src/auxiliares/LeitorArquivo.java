@@ -25,7 +25,10 @@ public class LeitorArquivo {
     }
 
     private boolean validarLinha(String linha) throws Exception {
-        return linha.matches("((([0-9]+)-([0-9]+);)+|$^|;)");
+        if (linha.length() <= 500) {
+            return linha.matches("((([0-9]+)-([0-9]+);)+|$^|;)");
+        }
+        return true;
     }
 
     private void processarArquivo() throws Exception {
@@ -103,7 +106,6 @@ public class LeitorArquivo {
         }
         return arestas;
     }
-
 //    public static void main(String[] args) throws Exception {
 //        File arquivo = new File("/home/rulrok/Desktop/teste.txt");
 //        LeitorArquivo leitorArquivo = new LeitorArquivo(arquivo);
