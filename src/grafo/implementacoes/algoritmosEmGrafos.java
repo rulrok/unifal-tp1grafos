@@ -13,6 +13,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Stack;
 import java.util.TreeSet;
 
@@ -75,6 +77,8 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
             //Verifica arestas de árvore
 
             ArrayList<Aresta> arestasArvore = (ArrayList<Aresta>) alg.arestasDeArvore(g);
+            BFS bfs = new BFS();
+            bfs.rodar(g, new Vertice(0));
             System.out.println("");
 
         } catch (Exception e) {
@@ -187,6 +191,48 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 }
 
 class BFS {
+
+    public void rodar(Grafo g, Vertice s) {
+        ArrayList<Vertice> vertices = (ArrayList<Vertice>) g.vertices();
+        vertices.remove(s);
+
+        int quantidadeVertices = vertices.size();
+
+        Cores[] cores = new Cores[quantidadeVertices + 1];
+        int[] distancias = new int[quantidadeVertices + 1];
+        Integer[] pai = new Integer[quantidadeVertices + 1];
+
+        Arrays.fill(cores, Cores.BRANCO);
+        Arrays.fill(distancias, Integer.MAX_VALUE);
+        Arrays.fill(pai, null);
+
+        distancias[s.id()] = 0;
+        cores[s.id()] = Cores.CINZA;
+        pai[s.id()] = null;
+
+        Queue<Vertice> fila = new LinkedList<>();
+
+        fila.offer(s);
+
+        Vertice u;
+        while (!fila.isEmpty()) {
+            u = fila.poll();
+            try {
+                for (Iterator<Vertice> it = g.adjacentesDe(u).iterator(); it.hasNext();) {
+                    Vertice v = it.next();
+                    if (cores[v.id()] == Cores.BRANCO) {
+                        cores[v.id()] = Cores.CINZA;
+                        distancias[v.id()] = distancias[u.id()] + 1;
+                        pai[v.id()] = u.id();
+                        fila.offer(v);
+                    }
+                    cores[u.id()] = Cores.PRETO;
+                }
+            } catch (Exception ex) {
+//                Logger.getLogger(BFS.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }
 }
 
 class DFS {
