@@ -8,7 +8,6 @@ import grafo.elementos.Vertice;
 import grafo.interfaces.AlgoritmosEmGrafos;
 import grafo.interfaces.Grafo;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -79,7 +78,7 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
             ArrayList<Aresta> arestasArvore = (ArrayList<Aresta>) alg.arestasDeArvore(g);
             BFS bfs = new BFS();
             bfs.rodar(g, new Vertice(0));
-            System.out.println("");
+//            System.out.println("");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -302,7 +301,7 @@ class DFS {
 
         Vertice verticeAtual;
         while (!aux.isEmpty()) {
-            System.out.println(Arrays.toString(aux.toArray()));
+//            System.out.println(Arrays.toString(aux.toArray()));
             verticeAtual = aux.peek();
             if (cores[verticeAtual.id()] == Cores.BRANCO) {
                 try {
@@ -366,7 +365,7 @@ class DFS {
                         }
                     }
                 } catch (Exception ex) {
-                    System.out.println(ex);
+//                    System.out.println(ex);
                 }
             } else {
                 if (cores[verticeAtual.id()] == Cores.CINZA) {

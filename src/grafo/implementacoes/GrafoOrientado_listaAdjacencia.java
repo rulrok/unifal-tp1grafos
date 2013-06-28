@@ -29,7 +29,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
 
     @Override
     public void adicionarAresta(Vertice origem, Vertice destino, double peso) throws Exception {
-        System.out.println(origem);
+//        System.out.println(origem);
         if (!vertices().contains(origem)) {
             throw new Exception("Vértice de origem inexistente: " + origem);
         }

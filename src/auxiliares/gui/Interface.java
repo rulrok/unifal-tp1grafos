@@ -419,27 +419,27 @@ public class Interface extends javax.swing.JFrame {
             StringBuilder arestasText = new StringBuilder();
             for (Iterator<Aresta> it = alg.arestasDeArvore(g).iterator(); it.hasNext();) {
                 Aresta a = it.next();
-                arestasText.append(a.toString()).append(" : ");
+                arestasText.append(a.toString()).append("\n");
             }
             jTX_arestasArvore.setText(arestasText.toString());
 
             arestasText = new StringBuilder();
             for (Iterator<Aresta> it = alg.arestasDeAvanco(g).iterator(); it.hasNext();) {
                 Aresta a = it.next();
-                arestasText.append(a.toString()).append(" : ");
+                arestasText.append(a.toString()).append("\n");
             }
             jTX_arestasAvanco.setText(arestasText.toString());
 
             arestasText = new StringBuilder();
             for (Iterator<Aresta> it = alg.arestasDeCruzamento(g).iterator(); it.hasNext();) {
                 Aresta a = it.next();
-                arestasText.append(a.toString()).append(" : ");
+                arestasText.append(a.toString()).append("\n");
             }
             jTX_arestasCruzamento.setText(arestasText.toString());
             arestasText = new StringBuilder();
             for (Iterator<Aresta> it = alg.arestasDeRetorno(g).iterator(); it.hasNext();) {
                 Aresta a = it.next();
-                arestasText.append(a.toString()).append(" : ");
+                arestasText.append(a.toString()).append("\n");
             }
             jTX_arestasRetorno.setText(arestasText.toString());
 
@@ -464,7 +464,7 @@ public class Interface extends javax.swing.JFrame {
             if (arestas != null) {
                 StringBuilder arestasText = new StringBuilder();
                 for (Aresta a : arestas) {
-                    arestasText.append(a.toString()).append(" : ");
+                    arestasText.append(a.toString()).append("\n");
                 }
                 jTX_menorCaminho.setText(arestasText.toString());
             } else {

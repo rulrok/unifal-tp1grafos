@@ -114,7 +114,7 @@ public class GrafoOrientado_matrizIncidenciaTest {
 
 
         } catch (Exception e) {
-            System.out.println(e);
+//            System.out.println(e);
         }
 
     }
