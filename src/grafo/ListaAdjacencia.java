@@ -15,6 +15,7 @@ import java.util.TreeMap;
 public class ListaAdjacencia {
 
     SortedMap<Vertice, ArrayList<Aresta>> lista;
+    ArrayList<Vertice> origens;
 
     public ListaAdjacencia(int quantidadeVertices) {
         lista = new TreeMap<>();
@@ -42,11 +43,13 @@ public class ListaAdjacencia {
     }
 
     public Collection<Vertice> obterOrigens() {
-        ArrayList<Vertice> retorno = new ArrayList<>();
-        for (Vertice v : lista.keySet()){
-            retorno.add(v);
+        if (origens == null) {
+            origens = new ArrayList<>();
+            for (Vertice v : lista.keySet()) {
+                origens.add(v);
+            }
         }
-        return retorno;
+        return origens;
     }
 
     public boolean existeLigacao(Vertice origem, Vertice destino) {
