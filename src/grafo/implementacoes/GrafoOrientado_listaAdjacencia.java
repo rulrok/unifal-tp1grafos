@@ -7,7 +7,7 @@ import grafo.elementos.Aresta;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.SortedSet;
-import java.util.TreeSet;
+import java.util.ArrayList;
 
 /**
  *
@@ -18,7 +18,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     int numeroArestas = 0;
     ListaAdjacencia lista;
 
-    GrafoOrientado_listaAdjacencia(int quantidadeVertices) {
+    public GrafoOrientado_listaAdjacencia(int quantidadeVertices) {
         lista = new ListaAdjacencia(quantidadeVertices);
     }
 
@@ -81,7 +81,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     @Override
     public int numeroDeVertices() {
 
-        SortedSet<Vertice> vertices = new TreeSet<>();
+        ArrayList<Vertice> vertices = new ArrayList<>();
         for (Vertice v : lista.obterOrigens()) {
             ArrayList<Aresta> ligacoes = lista.obterLigacoes(v);
             for (Aresta a : ligacoes) {
@@ -100,7 +100,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
 
     @Override
     public Collection<Vertice> adjacentesDe(Vertice vertice) {
-        Collection<Vertice> verticesAdjacentes = new TreeSet<>();
+        ArrayList<Vertice> verticesAdjacentes = new ArrayList<>();
         ArrayList<Aresta> ligacoes = lista.obterLigacoes(vertice);
         for (Aresta a : ligacoes) {
             verticesAdjacentes.add(a.destino());
@@ -113,7 +113,7 @@ public class GrafoOrientado_listaAdjacencia implements Grafo {
     public void setarPeso(Vertice origem, Vertice destino, double peso) throws Exception {
 //        Aresta novaLigacao = new Aresta(origem, destino, peso);
 //        if (lista.existeLigacao(origem, destino, peso)) {
-//            TreeSet<Aresta> ligacoes = (TreeSet<Aresta>) lista.obterLigacoes(origem);
+//            ArrayList<Aresta> ligacoes = (ArrayList<Aresta>) lista.obterLigacoes(origem);
 //            for (Aresta a : ligacoes) {
 //                if (a.equals(novaLigacao)) {
 //                    a.setarPeso(peso);

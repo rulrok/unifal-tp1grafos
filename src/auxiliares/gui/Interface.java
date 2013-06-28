@@ -4,17 +4,38 @@
  */
 package auxiliares.gui;
 
+import auxiliares.LeitorArquivo;
+import grafo.TipoDeRepresentacao;
+import grafo.elementos.Aresta;
+import grafo.elementos.Vertice;
+import grafo.implementacoes.algoritmosEmGrafos;
+import grafo.interfaces.Grafo;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author rulrok
  */
 public class Interface extends javax.swing.JFrame {
 
+    private static String lastOpenedDirectory = System.getProperty("user.home");
+    private static File openedFile;
+    algoritmosEmGrafos alg;
+    Grafo g;
+    LeitorArquivo leitor;
+
     /**
      * Creates new form Interface
      */
     public Interface() {
         initComponents();
+        jL_erro.setVisible(false);
     }
 
     /**
@@ -26,21 +47,434 @@ public class Interface extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        jTA_abas = new javax.swing.JTabbedPane();
+        jP_principal = new javax.swing.JPanel();
+        jRB_matrizAdjacencia = new javax.swing.JRadioButton();
+        jRB_matrizIncidencia = new javax.swing.JRadioButton();
+        jRB_listaAdjacencia = new javax.swing.JRadioButton();
+        jL_arquivoSelecionado = new javax.swing.JLabel();
+        jTX_caminhoArquivoSelecionado = new javax.swing.JTextField();
+        jB_abrirArquivo = new javax.swing.JButton();
+        jB_carregarGrafo = new javax.swing.JButton();
+        jB_limpar = new javax.swing.JButton();
+        jL_erro = new javax.swing.JLabel();
+        jL_mensagemDoErro = new javax.swing.JLabel();
+        jP_menorCaminho = new javax.swing.JPanel();
+        jTF_menorcaminhoValorOrigem = new javax.swing.JTextField();
+        jL_menorcaminhoNoOrigem = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTX_menorCaminho = new javax.swing.JTextArea();
+        jB_menorcaminhoEncontrar = new javax.swing.JButton();
+        jL_noDestino = new javax.swing.JLabel();
+        jTF_menorcaminhoValorDestino = new javax.swing.JTextField();
+        jP_arestasArvore = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTX_arestasArvore = new javax.swing.JTextArea();
+        jP_arestasAvanco = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTX_arestasAvanco = new javax.swing.JTextArea();
+        jP_arestasRetorno = new javax.swing.JPanel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        jTX_arestasRetorno = new javax.swing.JTextArea();
+        jP_arestasCruzamento = new javax.swing.JPanel();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        jTX_arestasCruzamento = new javax.swing.JTextArea();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        buttonGroup1.add(jRB_matrizAdjacencia);
+        jRB_matrizAdjacencia.setSelected(true);
+        jRB_matrizAdjacencia.setText("Matriz adjacência");
+
+        buttonGroup1.add(jRB_matrizIncidencia);
+        jRB_matrizIncidencia.setText("Matriz incidência");
+
+        buttonGroup1.add(jRB_listaAdjacencia);
+        jRB_listaAdjacencia.setText("Lista adjacência");
+
+        jL_arquivoSelecionado.setText("Arquivo selecionado:");
+
+        jTX_caminhoArquivoSelecionado.setText("<Nenhum>");
+
+        jB_abrirArquivo.setText("Abrir arquivo");
+        jB_abrirArquivo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_abrirArquivoActionPerformed(evt);
+            }
+        });
+
+        jB_carregarGrafo.setText("Carregar grafo");
+        jB_carregarGrafo.setEnabled(false);
+        jB_carregarGrafo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_carregarGrafoActionPerformed(evt);
+            }
+        });
+
+        jB_limpar.setText("Limpar");
+        jB_limpar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_limparActionPerformed(evt);
+            }
+        });
+
+        jL_erro.setFont(new java.awt.Font("Ubuntu", 1, 24)); // NOI18N
+        jL_erro.setText("Erro:");
+
+        javax.swing.GroupLayout jP_principalLayout = new javax.swing.GroupLayout(jP_principal);
+        jP_principal.setLayout(jP_principalLayout);
+        jP_principalLayout.setHorizontalGroup(
+            jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_principalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jP_principalLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jB_limpar, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jB_carregarGrafo, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jP_principalLayout.createSequentialGroup()
+                        .addComponent(jL_arquivoSelecionado)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTX_caminhoArquivoSelecionado, javax.swing.GroupLayout.PREFERRED_SIZE, 537, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jB_abrirArquivo))
+                    .addGroup(jP_principalLayout.createSequentialGroup()
+                        .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jP_principalLayout.createSequentialGroup()
+                                .addComponent(jRB_matrizAdjacencia)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRB_matrizIncidencia)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRB_listaAdjacencia))
+                            .addGroup(jP_principalLayout.createSequentialGroup()
+                                .addComponent(jL_erro)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jL_mensagemDoErro)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jP_principalLayout.setVerticalGroup(
+            jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jP_principalLayout.createSequentialGroup()
+                .addGap(44, 44, 44)
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jRB_matrizAdjacencia)
+                    .addComponent(jRB_matrizIncidencia)
+                    .addComponent(jRB_listaAdjacencia))
+                .addGap(18, 18, 18)
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jL_arquivoSelecionado)
+                    .addComponent(jTX_caminhoArquivoSelecionado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jB_abrirArquivo))
+                .addGap(35, 35, 35)
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jL_erro)
+                    .addComponent(jL_mensagemDoErro))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 133, Short.MAX_VALUE)
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jB_limpar, javax.swing.GroupLayout.DEFAULT_SIZE, 68, Short.MAX_VALUE)
+                    .addComponent(jB_carregarGrafo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Configurar grafo", jP_principal);
+
+        jTF_menorcaminhoValorOrigem.setText("<Valor>");
+
+        jL_menorcaminhoNoOrigem.setText("Nó origem");
+
+        jTX_menorCaminho.setColumns(20);
+        jTX_menorCaminho.setRows(5);
+        jScrollPane1.setViewportView(jTX_menorCaminho);
+
+        jB_menorcaminhoEncontrar.setText("Encontrar");
+        jB_menorcaminhoEncontrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jB_menorcaminhoEncontrarActionPerformed(evt);
+            }
+        });
+
+        jL_noDestino.setText("Nó destino");
+
+        jTF_menorcaminhoValorDestino.setText("<Valor>");
+
+        javax.swing.GroupLayout jP_menorCaminhoLayout = new javax.swing.GroupLayout(jP_menorCaminho);
+        jP_menorCaminho.setLayout(jP_menorCaminhoLayout);
+        jP_menorCaminhoLayout.setHorizontalGroup(
+            jP_menorCaminhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_menorCaminhoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jP_menorCaminhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1)
+                    .addGroup(jP_menorCaminhoLayout.createSequentialGroup()
+                        .addComponent(jL_menorcaminhoNoOrigem)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTF_menorcaminhoValorOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jL_noDestino)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTF_menorcaminhoValorDestino, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jB_menorcaminhoEncontrar)
+                        .addGap(0, 396, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jP_menorCaminhoLayout.setVerticalGroup(
+            jP_menorCaminhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_menorCaminhoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jP_menorCaminhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTF_menorcaminhoValorOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jL_menorcaminhoNoOrigem)
+                    .addComponent(jB_menorcaminhoEncontrar)
+                    .addComponent(jL_noDestino)
+                    .addComponent(jTF_menorcaminhoValorDestino, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 332, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Menor caminho", jP_menorCaminho);
+
+        jTX_arestasArvore.setColumns(20);
+        jTX_arestasArvore.setRows(5);
+        jScrollPane2.setViewportView(jTX_arestasArvore);
+
+        javax.swing.GroupLayout jP_arestasArvoreLayout = new javax.swing.GroupLayout(jP_arestasArvore);
+        jP_arestasArvore.setLayout(jP_arestasArvoreLayout);
+        jP_arestasArvoreLayout.setHorizontalGroup(
+            jP_arestasArvoreLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasArvoreLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jP_arestasArvoreLayout.setVerticalGroup(
+            jP_arestasArvoreLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasArvoreLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Arestas de árvore", jP_arestasArvore);
+
+        jTX_arestasAvanco.setColumns(20);
+        jTX_arestasAvanco.setRows(5);
+        jScrollPane3.setViewportView(jTX_arestasAvanco);
+
+        javax.swing.GroupLayout jP_arestasAvancoLayout = new javax.swing.GroupLayout(jP_arestasAvanco);
+        jP_arestasAvanco.setLayout(jP_arestasAvancoLayout);
+        jP_arestasAvancoLayout.setHorizontalGroup(
+            jP_arestasAvancoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasAvancoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jP_arestasAvancoLayout.setVerticalGroup(
+            jP_arestasAvancoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasAvancoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Arestas de avanço", jP_arestasAvanco);
+
+        jTX_arestasRetorno.setColumns(20);
+        jTX_arestasRetorno.setRows(5);
+        jScrollPane4.setViewportView(jTX_arestasRetorno);
+
+        javax.swing.GroupLayout jP_arestasRetornoLayout = new javax.swing.GroupLayout(jP_arestasRetorno);
+        jP_arestasRetorno.setLayout(jP_arestasRetornoLayout);
+        jP_arestasRetornoLayout.setHorizontalGroup(
+            jP_arestasRetornoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasRetornoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jP_arestasRetornoLayout.setVerticalGroup(
+            jP_arestasRetornoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasRetornoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Arestas de retorno", jP_arestasRetorno);
+
+        jTX_arestasCruzamento.setColumns(20);
+        jTX_arestasCruzamento.setRows(5);
+        jScrollPane5.setViewportView(jTX_arestasCruzamento);
+
+        javax.swing.GroupLayout jP_arestasCruzamentoLayout = new javax.swing.GroupLayout(jP_arestasCruzamento);
+        jP_arestasCruzamento.setLayout(jP_arestasCruzamentoLayout);
+        jP_arestasCruzamentoLayout.setHorizontalGroup(
+            jP_arestasCruzamentoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasCruzamentoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jP_arestasCruzamentoLayout.setVerticalGroup(
+            jP_arestasCruzamentoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jP_arestasCruzamentoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTA_abas.addTab("Arestas de cruzamento", jP_arestasCruzamento);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jTA_abas)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jTA_abas)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jB_abrirArquivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_abrirArquivoActionPerformed
+        javax.swing.filechooser.FileFilter arquivoTxT = new javax.swing.filechooser.FileFilter() {
+            @Override
+            public boolean accept(File f) {
+                if (f.isDirectory()) {
+                    return true;
+                }
+                String extension = f.getName().toLowerCase();
+                return (extension.endsWith(".txt"));
+
+            }
+
+            @Override
+            public String getDescription() {
+                return "Arquivos txt";
+            }
+        };
+
+        JFileChooser fc = new JFileChooser(lastOpenedDirectory);
+        fc.setAcceptAllFileFilterUsed(false);
+        fc.setFileFilter(arquivoTxT);
+
+//        File openedFile;
+
+        int status = fc.showOpenDialog(null);
+        if (status == JFileChooser.APPROVE_OPTION) {
+            openedFile = fc.getSelectedFile();
+
+            jTX_caminhoArquivoSelecionado.setText(openedFile.getAbsolutePath());
+            jB_carregarGrafo.setEnabled(true);
+
+            lastOpenedDirectory = fc.getCurrentDirectory().toString();
+        } else if (status == JFileChooser.ERROR_OPTION) {
+            JOptionPane.showMessageDialog(null, "Falha ao abrir o arquivo");
+        }
+
+
+
+    }//GEN-LAST:event_jB_abrirArquivoActionPerformed
+
+    private void jB_limparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_limparActionPerformed
+        jB_carregarGrafo.setEnabled(false);
+        jTX_caminhoArquivoSelecionado.setText("<Nenhum>");
+        jRB_matrizAdjacencia.setSelected(true);
+        jL_erro.setVisible(false);
+        jL_mensagemDoErro.setVisible(false);
+        alg = null;
+        g = null;
+        leitor = null;
+        openedFile = null;
+    }//GEN-LAST:event_jB_limparActionPerformed
+
+    private void jB_carregarGrafoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_carregarGrafoActionPerformed
+        try {
+            alg = new algoritmosEmGrafos();
+            leitor = new LeitorArquivo(openedFile);
+            if (jRB_listaAdjacencia.isSelected()) {
+                g = alg.carregarGrafo(openedFile.getAbsolutePath(), TipoDeRepresentacao.LISTA_DE_ADJACENCIA);
+            } else if (jRB_matrizAdjacencia.isSelected()) {
+                g = alg.carregarGrafo(openedFile.getAbsolutePath(), TipoDeRepresentacao.MATRIZ_DE_ADJACENCIA);
+            } else {
+                g = alg.carregarGrafo(openedFile.getAbsolutePath(), TipoDeRepresentacao.MATRIZ_DE_INCIDENCIA);
+            }
+
+
+
+            StringBuilder arestasText = new StringBuilder();
+            for (Iterator<Aresta> it = alg.arestasDeArvore(g).iterator(); it.hasNext();) {
+                Aresta a = it.next();
+                arestasText.append(a.toString()).append(" : ");
+            }
+            jTX_arestasArvore.setText(arestasText.toString());
+
+            arestasText = new StringBuilder();
+            for (Iterator<Aresta> it = alg.arestasDeAvanco(g).iterator(); it.hasNext();) {
+                Aresta a = it.next();
+                arestasText.append(a.toString()).append(" : ");
+            }
+            jTX_arestasAvanco.setText(arestasText.toString());
+
+            arestasText = new StringBuilder();
+            for (Iterator<Aresta> it = alg.arestasDeCruzamento(g).iterator(); it.hasNext();) {
+                Aresta a = it.next();
+                arestasText.append(a.toString()).append(" : ");
+            }
+            jTX_arestasCruzamento.setText(arestasText.toString());
+            arestasText = new StringBuilder();
+            for (Iterator<Aresta> it = alg.arestasDeRetorno(g).iterator(); it.hasNext();) {
+                Aresta a = it.next();
+                arestasText.append(a.toString()).append(" : ");
+            }
+            jTX_arestasRetorno.setText(arestasText.toString());
+
+
+
+
+        } catch (Exception ex) {
+//            Logger.getLogger(Interface.class.getName()).log(Level.SEVERE, null, ex);
+            jL_erro.setVisible(true);
+            jL_mensagemDoErro.setVisible(true);
+            jL_mensagemDoErro.setText(ex.toString());
+        }
+        jB_carregarGrafo.setEnabled(false);
+    }//GEN-LAST:event_jB_carregarGrafoActionPerformed
+
+    private void jB_menorcaminhoEncontrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jB_menorcaminhoEncontrarActionPerformed
+        try {
+            int origem = Integer.parseInt(jTF_menorcaminhoValorOrigem.getText());
+            int destino = Integer.parseInt(jTF_menorcaminhoValorDestino.getText());
+            ArrayList<Aresta> arestas = alg.menorCaminho(g, new Vertice(origem), new Vertice(destino));
+
+            if (arestas != null) {
+                StringBuilder arestasText = new StringBuilder();
+                for (Aresta a : arestas) {
+                    arestasText.append(a.toString()).append(" : ");
+                }
+                jTX_menorCaminho.setText(arestasText.toString());
+            } else {
+                jTX_menorCaminho.setText("Não existe caminho.");
+            }
+        } catch (Exception ex) {
+            Logger.getLogger(Interface.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }//GEN-LAST:event_jB_menorcaminhoEncontrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -77,5 +511,38 @@ public class Interface extends javax.swing.JFrame {
         });
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JButton jB_abrirArquivo;
+    private javax.swing.JButton jB_carregarGrafo;
+    private javax.swing.JButton jB_limpar;
+    private javax.swing.JButton jB_menorcaminhoEncontrar;
+    private javax.swing.JLabel jL_arquivoSelecionado;
+    private javax.swing.JLabel jL_erro;
+    private javax.swing.JLabel jL_menorcaminhoNoOrigem;
+    private javax.swing.JLabel jL_mensagemDoErro;
+    private javax.swing.JLabel jL_noDestino;
+    private javax.swing.JPanel jP_arestasArvore;
+    private javax.swing.JPanel jP_arestasAvanco;
+    private javax.swing.JPanel jP_arestasCruzamento;
+    private javax.swing.JPanel jP_arestasRetorno;
+    private javax.swing.JPanel jP_menorCaminho;
+    private javax.swing.JPanel jP_principal;
+    private javax.swing.JRadioButton jRB_listaAdjacencia;
+    private javax.swing.JRadioButton jRB_matrizAdjacencia;
+    private javax.swing.JRadioButton jRB_matrizIncidencia;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JTabbedPane jTA_abas;
+    private javax.swing.JTextField jTF_menorcaminhoValorDestino;
+    private javax.swing.JTextField jTF_menorcaminhoValorOrigem;
+    private javax.swing.JTextArea jTX_arestasArvore;
+    private javax.swing.JTextArea jTX_arestasAvanco;
+    private javax.swing.JTextArea jTX_arestasCruzamento;
+    private javax.swing.JTextArea jTX_arestasRetorno;
+    private javax.swing.JTextField jTX_caminhoArquivoSelecionado;
+    private javax.swing.JTextArea jTX_menorCaminho;
     // End of variables declaration//GEN-END:variables
 }

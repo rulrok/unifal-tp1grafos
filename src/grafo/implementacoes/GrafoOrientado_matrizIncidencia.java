@@ -3,7 +3,7 @@ package grafo.implementacoes;
 import grafo.elementos.Vertice;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.TreeSet;
+import java.util.ArrayList;
 
 /**
  *
@@ -119,7 +119,7 @@ public class GrafoOrientado_matrizIncidencia implements grafo.interfaces.Grafo {
     public Collection<Vertice> adjacentesDe(Vertice vertice) throws Exception {
         int numVertice = vertice.id();
         
-        TreeSet<Vertice> retorno = new TreeSet<>();
+        ArrayList<Vertice> retorno = new ArrayList<>();
         for (int i = 0; i < quantidadeMaximaArestas; i++) {
             if (matrizIncidencia[numVertice][i] < 0) {
                 double valor = matrizIncidencia[numVertice][i];
@@ -171,7 +171,7 @@ public class GrafoOrientado_matrizIncidencia implements grafo.interfaces.Grafo {
     @Override
     @SuppressWarnings("empty-statement")
     public Collection<Vertice> vertices() {
-        TreeSet<Vertice> vertices = new TreeSet<>();
+        ArrayList<Vertice> vertices = new ArrayList<>();
         for (int vertice = 0; vertice < quantidadeMaximaVertices; vertices.add(new Vertice(vertice++)));
         return vertices;
     }

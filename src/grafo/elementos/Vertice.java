@@ -60,6 +60,11 @@ public class Vertice implements Comparable<Vertice> {
     public int compareTo(Vertice o) {
         return Integer.compare(this.verticeId, o.id());
     }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return new Vertice(verticeId);
+    }
     
     
     

@@ -16,7 +16,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Stack;
-import java.util.TreeSet;
+import java.util.ArrayList;
 
 /**
  *
@@ -88,7 +88,18 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
     @Override
     public ArrayList<Aresta> menorCaminho(Grafo g, Vertice origem, Vertice destino) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+//        BFS bfs = new BFS();
+//        bfs.rodar(g, destino);
+//        ArrayList<Aresta> arestas = new ArrayList<>();
+//        for (int i = 0; i < g.numeroDeVertices(); i++) {
+//            arestas.add(new Aresta(origem, new Vertice(i), bfs.distancias[i]));
+//        }
+//
+//        return arestas;
+        BFS bfs = new BFS();
+        bfs.rodar(g, origem);
+        return bfs.menorCaminho(origem, destino);
+
     }
 
     @Override
@@ -192,15 +203,19 @@ public class algoritmosEmGrafos implements AlgoritmosEmGrafos {
 
 class BFS {
 
+    Cores[] cores;
+    int[] distancias;
+    Integer[] pai;
+
     public void rodar(Grafo g, Vertice s) {
         ArrayList<Vertice> vertices = (ArrayList<Vertice>) g.vertices();
         vertices.remove(s);
 
         int quantidadeVertices = vertices.size();
 
-        Cores[] cores = new Cores[quantidadeVertices + 1];
-        int[] distancias = new int[quantidadeVertices + 1];
-        Integer[] pai = new Integer[quantidadeVertices + 1];
+        cores = new Cores[quantidadeVertices + 1];
+        distancias = new int[quantidadeVertices + 1];
+        pai = new Integer[quantidadeVertices + 1];
 
         Arrays.fill(cores, Cores.BRANCO);
         Arrays.fill(distancias, Integer.MAX_VALUE);
@@ -232,6 +247,23 @@ class BFS {
 //                Logger.getLogger(BFS.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+    }
+
+    public ArrayList<Aresta> menorCaminho(Vertice origem, Vertice destino) throws CloneNotSupportedException {
+        ArrayList<Aresta> caminho = new ArrayList<>();
+
+        Vertice aux = (Vertice) destino.clone();
+
+        while (!aux.equals(origem)) {
+            if (pai[aux.id()] == null) {
+                return null;
+            }
+            caminho.add(new Aresta(new Vertice(pai[aux.id()]), aux));
+            aux = new Vertice(pai[aux.id()]);
+        }
+
+        Collections.reverse(caminho);
+        return caminho;
     }
 }
 
@@ -276,7 +308,7 @@ class DFS {
                 try {
                     cores[verticeAtual.id()] = Cores.CINZA;
                     descoberta[verticeAtual.id()] = tempo++;
-                    TreeSet<Vertice> adjVerticeAtual = (TreeSet<Vertice>) g.adjacentesDe(verticeAtual);
+                    ArrayList<Vertice> adjVerticeAtual = (ArrayList<Vertice>) g.adjacentesDe(verticeAtual);
                     if (!adjVerticeAtual.isEmpty()) {
 
                         int i = 0;

@@ -4,7 +4,7 @@ import grafo.interfaces.Grafo;
 import grafo.elementos.Vertice;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.TreeSet;
+import java.util.ArrayList;
 
 /**
  *
@@ -73,7 +73,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
 
     @Override
     public Collection<Vertice> adjacentesDe(Vertice vertice) {
-        TreeSet<Vertice> vertices = new TreeSet<>();
+        ArrayList<Vertice> vertices = new ArrayList<>();
         int count = 0;
         for (double v : matrizAdjacencia[vertice.id()]) {
             if (v != Double.MAX_VALUE) {
@@ -97,7 +97,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
 
 //    @Override
 //    public Collection<Aresta> arestasEntre(Vertice origem, Vertice destino) {
-//        TreeSet<Aresta> arestas = new TreeSet<>();
+//        ArrayList<Aresta> arestas = new ArrayList<>();
 //        for (double v : matrizAdjacencia[origem.id()]) {
 //            arestas.add(new Aresta(origem, destino, v));
 //        }
@@ -106,7 +106,7 @@ public class GrafoOrientado_matrizAdjacencia implements Grafo {
     @Override
     @SuppressWarnings("empty-statement")
     public Collection<Vertice> vertices() {
-        TreeSet<Vertice> vertices = new TreeSet<>();
+        ArrayList<Vertice> vertices = new ArrayList<>();
         for (int vertice = 0; vertice < matrizAdjacencia.length; vertices.add(new Vertice(vertice++)));
         return vertices;
     }
