@@ -49,7 +49,7 @@ public class ListaAdjacencia {
                 origens.add(v);
             }
         }
-        return origens;
+        return (Collection<Vertice>) origens.clone();
     }
 
     public boolean existeLigacao(Vertice origem, Vertice destino) {
