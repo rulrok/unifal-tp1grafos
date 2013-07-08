@@ -36,6 +36,7 @@ public class Interface extends javax.swing.JFrame {
     public Interface() {
         initComponents();
         jL_erro.setVisible(false);
+        jL_cicloResposta.setVisible(false);
     }
 
     /**
@@ -60,6 +61,8 @@ public class Interface extends javax.swing.JFrame {
         jB_limpar = new javax.swing.JButton();
         jL_erro = new javax.swing.JLabel();
         jL_mensagemDoErro = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jL_cicloResposta = new javax.swing.JLabel();
         jP_menorCaminho = new javax.swing.JPanel();
         jTF_menorcaminhoValorOrigem = new javax.swing.JTextField();
         jL_menorcaminhoNoOrigem = new javax.swing.JLabel();
@@ -122,6 +125,11 @@ public class Interface extends javax.swing.JFrame {
         jL_erro.setFont(new java.awt.Font("Ubuntu", 1, 24)); // NOI18N
         jL_erro.setText("Erro:");
 
+        jLabel1.setFont(new java.awt.Font("Ubuntu", 1, 14)); // NOI18N
+        jLabel1.setText("Possui ciclo?");
+
+        jL_cicloResposta.setText("jLabel2");
+
         javax.swing.GroupLayout jP_principalLayout = new javax.swing.GroupLayout(jP_principal);
         jP_principal.setLayout(jP_principalLayout);
         jP_principalLayout.setHorizontalGroup(
@@ -151,7 +159,11 @@ public class Interface extends javax.swing.JFrame {
                             .addGroup(jP_principalLayout.createSequentialGroup()
                                 .addComponent(jL_erro)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jL_mensagemDoErro)))
+                                .addComponent(jL_mensagemDoErro))
+                            .addGroup(jP_principalLayout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jL_cicloResposta)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -172,7 +184,11 @@ public class Interface extends javax.swing.JFrame {
                 .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jL_erro)
                     .addComponent(jL_mensagemDoErro))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 133, Short.MAX_VALUE)
+                .addGap(44, 44, 44)
+                .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jL_cicloResposta))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
                 .addGroup(jP_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jB_limpar, javax.swing.GroupLayout.DEFAULT_SIZE, 68, Short.MAX_VALUE)
                     .addComponent(jB_carregarGrafo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -396,6 +412,7 @@ public class Interface extends javax.swing.JFrame {
         jRB_matrizAdjacencia.setSelected(true);
         jL_erro.setVisible(false);
         jL_mensagemDoErro.setVisible(false);
+        jL_cicloResposta.setVisible(false);
         alg = null;
         g = null;
         leitor = null;
@@ -414,8 +431,8 @@ public class Interface extends javax.swing.JFrame {
                 g = alg.carregarGrafo(openedFile.getAbsolutePath(), TipoDeRepresentacao.MATRIZ_DE_INCIDENCIA);
             }
 
-
-
+            jL_cicloResposta.setText(alg.existeCiclo(g) == true ? "Sim" : "Não");
+            jL_cicloResposta.setVisible(true);
             StringBuilder arestasText = new StringBuilder();
             for (Iterator<Aresta> it = alg.arestasDeArvore(g).iterator(); it.hasNext();) {
                 Aresta a = it.next();
@@ -517,10 +534,12 @@ public class Interface extends javax.swing.JFrame {
     private javax.swing.JButton jB_limpar;
     private javax.swing.JButton jB_menorcaminhoEncontrar;
     private javax.swing.JLabel jL_arquivoSelecionado;
+    private javax.swing.JLabel jL_cicloResposta;
     private javax.swing.JLabel jL_erro;
     private javax.swing.JLabel jL_menorcaminhoNoOrigem;
     private javax.swing.JLabel jL_mensagemDoErro;
     private javax.swing.JLabel jL_noDestino;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jP_arestasArvore;
     private javax.swing.JPanel jP_arestasAvanco;
     private javax.swing.JPanel jP_arestasCruzamento;

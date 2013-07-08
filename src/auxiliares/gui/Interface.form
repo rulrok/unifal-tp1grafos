@@ -91,6 +91,11 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="jL_mensagemDoErro" min="-2" max="-2" attributes="0"/>
                                   </Group>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="jL_cicloResposta" min="-2" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
                               <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                           </Group>
@@ -119,7 +124,12 @@
                           <Component id="jL_erro" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jL_mensagemDoErro" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="133" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jL_cicloResposta" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace pref="72" max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="jB_limpar" pref="68" max="32767" attributes="0"/>
                           <Component id="jB_carregarGrafo" max="32767" attributes="0"/>
@@ -199,6 +209,19 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jL_mensagemDoErro">
+            </Component>
+            <Component class="javax.swing.JLabel" name="jLabel1">
+              <Properties>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Ubuntu" size="14" style="1"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Possui ciclo?"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="jL_cicloResposta">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="jLabel2"/>
+              </Properties>
             </Component>
           </SubComponents>
         </Container>
